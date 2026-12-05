@@ -74,9 +74,6 @@
 $reader = (New-Object System.Xml.XmlNodeReader $xaml)
 $window = [System.Windows.Markup.XamlReader]::Load($reader)
 
-# ==========================================
-# 2. FUNÇÃO CENTRAL PARA ABRIR PROGRAMAS
-# ==========================================
 function Abrir-Programa ($NomeDoExecutavel) {
     Write-Host "Iniciando: $NomeDoExecutavel" -ForegroundColor Cyan
     try {
@@ -87,27 +84,19 @@ function Abrir-Programa ($NomeDoExecutavel) {
     }
 } 
 
-# ==========================================
-# 3. ATRIBUIÇÃO DOS EVENTOS (Muito mais limpo)
-# ==========================================
-
-# Rede
 $window.FindName("NetNcpa").Add_Click({ Abrir-Programa "ncpa.cpl" })
 $window.FindName("NetMstsc").Add_Click({ Abrir-Programa "mstsc.exe" })
 $window.FindName("NetWf").Add_Click({ Abrir-Programa "wf.msc" })
 $window.FindName("NetInetcpl").Add_Click({ Abrir-Programa "inetcpl.cpl" })
 
-# Gerenciamento
 $window.FindName("GmtServices").Add_Click({ Abrir-Programa "services.msc" })
 $window.FindName("GmtDiskmgmt").Add_Click({ Abrir-Programa "diskmgmt.msc" })
 $window.FindName("GmtCompmgmt").Add_Click({ Abrir-Programa "compmgmt.msc" })
 $window.FindName("GmtEventvwr").Add_Click({ Abrir-Programa "eventvwr.msc" })
 
-# Sistema
 $window.FindName("SysRegedit").Add_Click({ Abrir-Programa "regedit.exe" })
 $window.FindName("SysAppwiz").Add_Click({ Abrir-Programa "appwiz.cpl" })
 $window.FindName("SysResmon").Add_Click({ Abrir-Programa "resmon.exe" })
 $window.FindName("SysMsconfig").Add_Click({ Abrir-Programa "msconfig.exe" })
 
-# Exibe a janela
 $window.ShowDialog() | Out-Null
